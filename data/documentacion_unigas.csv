@@ -1,0 +1,16 @@
+categoria,subcategoria,detalles,marca_o_modelo,ubicacion_sede,contacto
+General,Empresa,Multiservicios automotriz especializado en venta de repuestos y accesorios para sistemas a gas GNV y GLP.,Unigas E.I.R.L.,S.J.L. / El Agustino,986997682 / 922289677
+Filosofia,Mision,"Brindar soluciones integrales en mantenimiento, repuestos y servicio técnico automotriz para sistemas de gas (GLP/GNV) y gasolina, garantizando seguridad, eficiencia y confianza a nuestros clientes.",Unigas E.I.R.L.,S.J.L. / El Agustino,986997682 / 922289677
+Filosofia,Vision,"Ser la empresa líder en el sector automotriz multimarca en Lima, reconocida por la excelencia en repuestos de gas y atención personalizada.",Unigas E.I.R.L.,S.J.L. / El Agustino,986997682 / 922289677
+Servicios,Servicio GLP,"Instalación, mantenimiento preventivo/correctivo, calibración y diagnóstico de sistemas de Gas Licuado de Petróleo (GLP).",GLP,S.J.L. / El Agustino,986997682 / 922289677
+Servicios,Servicio GNV,"Instalación, mantenimiento, conversión, regulación y diagnóstico especializado en sistemas de Gas Natural Vehicular (GNV).",GNV,S.J.L. / El Agustino,986997682 / 922289677
+Servicios,Servicio Gasolina,"Servicio de afinamiento electrónico, mantenimiento de sistema de inyección, diagnóstico y reparación de motores a gasolina.",Gasolina,S.J.L. / El Agustino,986997682 / 922289677
+Ubicacion,Sede SJL,"Av. Próceres de la Independencia N° 2401, San Juan de Lurigancho (S.J.L.).",San Juan de Lurigancho,S.J.L. / El Agustino,986997682 / 922289677
+Ubicacion,Sede El Agustino,"Av. Ferrocarril N° 1084, El Agustino.",El Agustino,S.J.L. / El Agustino,986997682 / 922289677
+Repuestos,Diafragmas,Kits de diafragmas y repuestos de mantenimiento para reductores y reguladores de gas.,Tomasetto Achille / BRC / Lovato,S.J.L. / El Agustino,986997682 / 922289677
+Repuestos,Sellos,O'rings y sellos de alta resistencia para conexiones de gas vehicular.,Varias marcas,S.J.L. / El Agustino,986997682 / 922289677
+Repuestos,Mangueras,Mangueras especializadas para alta y baja presión en sistemas GNV y GLP.,Varias marcas,S.J.L. / El Agustino,986997682 / 922289677
+Repuestos,Conexiones,"Cañerías, conectores y válvulas para instalación y mantenimiento.",Varias marcas,S.J.L. / El Agustino,986997682 / 922289677
+Encendido,Bujias,Bujías de encendido optimizadas para motores convertidos a GNV / GLP y gasolina.,NGK Spark Plugs / Bosch,S.J.L. / El Agustino,986997682 / 922289677
+Marcas,Sistemas,"Marcas originales comercializadas: Tomasetto Achille, BRC, Lovato, A.E.B, Landi Renzo, Zavoli, Hyundai Mobis.",Multimarca,S.J.L. / El Agustino,986997682 / 922289677
+Servicio,Horarios,Atención de Lunes a Sábado de 8:00 am a 6:00 pm.,Unigas E.I.R.L.,S.J.L. / El Agustino,986997682 / 922289677
