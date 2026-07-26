@@ -1,61 +1,54 @@
-import streamlit as st
 import os
+import streamlit as st
 from dotenv import load_dotenv
-from rag_engine import build_vectorstore, load_vectorstore
+from rag_engine import load_vectorstore
 from lang_chain import create_rag_chain
 
-# Forzar limpieza de caché de recursos al inicio
-st.cache_resource.clear()
-
+# Cargar variables de entorno (.env)
 load_dotenv()
 
-st.set_page_config(
-    page_title="Unigas AI Agent",
-    page_icon="🚗",
-    layout="centered"
-)
+st.set_page_config(page_title="Unigas EIRL - Asistente Virtual", page_icon="🚗")
 
-st.title("🚗 Unigas E.I.R.L. - Asistente Virtual")
+st.title("🚗 Unigas EIRL - Asistente Virtual")
 st.write("Bienvenido al servicio informativo de Multiservicios Automotriz Unigas.")
 
-# Carga segura de variables (funciona localmente con .env y en Streamlit Cloud con secrets)
-try:
-    google_key = st.secrets.get("GOOGLE_API_KEY", os.getenv("GOOGLE_API_KEY"))
-    cohere_key = st.secrets.get("COHERE_API_KEY", os.getenv("COHERE_API_KEY"))
-except Exception:
-    google_key = os.getenv("GOOGLE_API_KEY")
-    cohere_key = os.getenv("COHERE_API_KEY")
-
-
+# Inicializar y cachear la cadena RAG con Cohere
 @st.cache_resource
 def init_rag():
-    if os.path.exists("faiss_index"):
-        vectorstore = load_vectorstore(cohere_api_key=cohere_key)
-    else:
-        vectorstore = build_vectorstore(cohere_api_key=cohere_key)
-    retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
-    return create_rag_chain(retriever, google_api_key=google_key)
+    vectorstore = load_vectorstore()
+    retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
+    return create_rag_chain(retriever)
 
-if google_key and cohere_key:
+try:
     rag_chain = init_rag()
+except Exception as e:
+    st.error(f"Error al inicializar el sistema RAG: {e}")
+    st.stop()
 
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
+# Inicializar historial de conversación en la sesión
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
-    for message in st.session_state.messages:
-        with st.chat_message(message["role"]):
-            st.markdown(message["content"])
+# Mostrar el historial de mensajes guardados
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.write(message["content"])
 
-    if prompt := st.chat_input("¿En qué puedo ayudarte hoy?"):
-        st.session_state.messages.append({"role": "user", "content": prompt})
-        with st.chat_message("user"):
-            st.markdown(prompt)
+# Entrada de la consulta del usuario
+prompt = st.chat_input("¿En qué puedo ayudarte hoy?")
+if prompt:
+    # Registrar y mostrar mensaje del usuario
+    st.session_state.messages.append({"role": "user", "content": prompt})
+    with st.chat_message("user"):
+        st.write(prompt)
 
-        with st.chat_message("assistant"):
-            with st.spinner("Consultando base de conocimientos..."):
-                response = rag_chain.invoke(prompt)
-                st.markdown(response)
-        
-        st.session_state.messages.append({"role": "assistant", "content": response})
-else:
-    st.error("Falta configurar las API Keys en el archivo `.env`.")
+    # Generar y mostrar respuesta del asistente
+    with st.chat_message("assistant"):
+        with st.spinner("Consultando la base de datos de Unigas..."):
+            response = rag_chain.invoke(prompt)
+            # Extraer el texto de la respuesta si es un objeto AIMessage o un diccionario
+            answer_text = response.content if hasattr(response, "content") else str(response)
+            st.write(answer_text)
+            
+    # Registrar respuesta en el historial
+    st.session_state.messages.append({"role": "assistant", "content": answer_text})

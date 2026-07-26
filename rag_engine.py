@@ -11,8 +11,12 @@ def load_documents(data_dir="data"):
     # 1. Cargar CSV
     csv_path = os.path.join(data_dir, "documentacion_unigas.csv")
     if os.path.exists(csv_path):
-        loader_csv = CSVLoader(file_path=csv_path, encoding="utf-8")
-        documentos.extend(loader_csv.load())
+        try:
+            loader_csv = CSVLoader(file_path=csv_path, encoding="utf-8")
+            documentos.extend(loader_csv.load())
+        except UnicodeDecodeError:
+            loader_csv = CSVLoader(file_path=csv_path, encoding="latin-1")
+            documentos.extend(loader_csv.load())
 
     # 2. Cargar PDFs
     archivos_pdf = glob.glob(os.path.join(data_dir, "*.pdf"))
@@ -28,6 +32,9 @@ def load_documents(data_dir="data"):
 
 def build_vectorstore(data_dir="data", save_path="faiss_index", cohere_api_key=None):
     docs = load_documents(data_dir)
+    if not docs:
+        raise ValueError(f"No se encontraron documentos CSV o PDF validos en la carpeta '{data_dir}'.")
+    
     embeddings = get_embeddings(cohere_api_key)
     vectorstore = FAISS.from_documents(docs, embeddings)
     if save_path:
@@ -35,6 +42,10 @@ def build_vectorstore(data_dir="data", save_path="faiss_index", cohere_api_key=N
     return vectorstore
 
 def load_vectorstore(save_path="faiss_index", cohere_api_key=None):
+    if not os.path.exists(save_path):
+        # Si no existe el índice FAISS guardado, lo construye automáticamente
+        return build_vectorstore(save_path=save_path, cohere_api_key=cohere_api_key)
+        
     embeddings = get_embeddings(cohere_api_key)
     return FAISS.load_local(
         save_path, 
